@@ -1,0 +1,38 @@
+{
+  "name": "openclaw-plugin-safeautonomy-runtime",
+  "version": "0.8.0",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "build": "tsc -p tsconfig.json && esbuild src/host-mediation.ts src/read-resource-policy.ts src/p4c2-strict-mode-schema.ts src/p4c5-context-adapter.ts src/read-task-binding.ts src/verified-next-call.ts --outdir=dist --format=esm --target=es2022 --charset=utf8 && esbuild --loader=ts --sourcefile=src/index.ts --format=esm --target=es2022 --charset=ascii < src/index.ts > dist/index.js && node scripts/write-build-integrity-manifest.mjs",
+    "plugin:build": "npm run build && openclaw plugins build --entry ./dist/index.js",
+    "plugin:validate": "npm run build && openclaw plugins validate --entry ./dist/index.js",
+    "prebuild": "node -e \"const fs=require('node:fs');const p='dist/.gitkeep';if(fs.existsSync(p)&&fs.lstatSync(p).isFile()&&fs.statSync(p).size===0)fs.unlinkSync(p)\""
+  },
+  "files": [
+    "dist",
+    "openclaw.plugin.json"
+  ],
+  "peerDependencies": {
+    "openclaw": ">=2026.5.17"
+  },
+  "dependencies": {
+    "typebox": "^1.1.38"
+  },
+  "devDependencies": {
+    "esbuild": "0.28.2",
+    "openclaw": "2026.9.2",
+    "typescript": "5.9.3"
+  },
+  "openclaw": {
+    "extensions": [
+      "./dist/index.js"
+    ],
+    "compat": {
+      "pluginApi": ">=2026.5.17"
+    },
+    "build": {
+      "openclawVersion": "2026.9.4"
+    }
+  }
+}

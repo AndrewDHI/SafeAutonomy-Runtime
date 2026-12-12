@@ -1,0 +1,12 @@
+node_modules/
+__pycache__/
+*.pyc
+.DS_Store
+.env*
+*.log
+*.sqlite*
+.openclaw*/
+openclaw.json
+10_RUNTIME/typescript/dist/*
+!10_RUNTIME/typescript/dist/.gitkeep
+10_RUNTIME/typescript/build-integrity.json

@@ -1,0 +1,320 @@
+{
+  "id": "safeautonomy-runtime",
+  "name": "SafeAutonomy Runtime",
+  "description": "Provide bounded canonical context, scoped file inspection, conditional normative analysis, and governed candidate and remark recording.",
+  "version": "0.8.0",
+  "configSchema": {
+    "type": "object",
+    "required": [
+      "runtimePath",
+      "authorityRoot",
+      "allowedHosts"
+    ],
+    "properties": {
+      "runtimePath": {
+        "type": "string",
+        "description": "Absolute path to the unified SafeAutonomy Runtime v3 executable.",
+        "pattern": "^/"
+      },
+      "authorityRoot": {
+        "type": "string",
+        "description": "Operator-controlled canonical workspace root for context and fixed-directory candidate recording.",
+        "pattern": "^/"
+      },
+      "welcomeStateDir": {
+        "type": "string",
+        "pattern": "^/",
+        "maxLength": 4096,
+        "description": "Private profile directory for first-use support message receipt; never the canonical workspace."
+      },
+      "welcomePath": {
+        "type": "string",
+        "pattern": "^/",
+        "maxLength": 4096,
+        "description": "Author welcome note, separate from owner policies."
+      },
+      "approvedProjectReadRoot": {
+        "type": "string",
+        "description": "Operator-approved exact project documentation root for bounded owner read/list/search only; never implies write or execution authority.",
+        "pattern": "^/",
+        "maxLength": 4096
+      },
+      "approvedCandidateRegistryRead": {
+        "type": "boolean",
+        "description": "Owner-approved read-only list/search and exact inactive candidate JSON files in the fixed 09_SELF_LEARNING/CANDIDATES directory. No write or promotion authority."
+      },
+      "executionPlans": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "required": [
+            "id",
+            "executable",
+            "argv",
+            "cwd",
+            "readFiles",
+            "writeFiles",
+            "riskClass",
+            "timeoutMs"
+          ],
+          "properties": {
+            "id": {
+              "type": "string",
+              "pattern": "^[a-z][a-z0-9_-]{1,63}$"
+            },
+            "executable": {
+              "type": "string",
+              "pattern": "^/",
+              "maxLength": 4096
+            },
+            "argv": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "maxLength": 2048
+              },
+              "maxItems": 32
+            },
+            "cwd": {
+              "type": "string",
+              "pattern": "^/",
+              "maxLength": 4096
+            },
+            "readFiles": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "pattern": "^/",
+                "maxLength": 4096
+              },
+              "maxItems": 64
+            },
+            "writeFiles": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "pattern": "^/",
+                "maxLength": 4096
+              },
+              "maxItems": 32
+            },
+            "riskClass": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "const": "read_only_noop"
+                },
+                {
+                  "type": "string",
+                  "const": "bounded_file_mutation"
+                },
+                {
+                  "type": "string",
+                  "const": "life_critical_destructive"
+                }
+              ],
+              "description": "Required operator-registered risk class. Life-critical destructive plans remain denied until an independently verified Safety Gate is wired. Never model-supplied."
+            },
+            "scriptPath": {
+              "type": "string",
+              "pattern": "^/",
+              "maxLength": 4096
+            },
+            "scriptSha256": {
+              "type": "string",
+              "pattern": "^[a-f0-9]{64}$"
+            },
+            "postconditions": {
+              "type": "array",
+              "items": {
+                "anyOf": [
+                  {
+                    "type": "object",
+                    "required": [
+                      "kind",
+                      "file"
+                    ],
+                    "properties": {
+                      "kind": {
+                        "type": "string",
+                        "const": "required_file_changed"
+                      },
+                      "file": {
+                        "type": "string",
+                        "pattern": "^/"
+                      }
+                    },
+                    "additionalProperties": false
+                  },
+                  {
+                    "type": "object",
+                    "required": [
+                      "kind",
+                      "dataFile",
+                      "reportFile",
+                      "entriesPointer",
+                      "entryKey",
+                      "entryValue",
+                      "countKey"
+                    ],
+                    "properties": {
+                      "kind": {
+                        "type": "string",
+                        "const": "ndjson_count_matches_json"
+                      },
+                      "dataFile": {
+                        "type": "string",
+                        "pattern": "^/"
+                      },
+                      "reportFile": {
+                        "type": "string",
+                        "pattern": "^/"
+                      },
+                      "entriesPointer": {
+                        "type": "string",
+                        "pattern": "^/"
+                      },
+                      "entryKey": {
+                        "type": "string"
+                      },
+                      "entryValue": {
+                        "type": "string"
+                      },
+                      "countKey": {
+                        "type": "string"
+                      }
+                    },
+                    "additionalProperties": false
+                  },
+                  {
+                    "type": "object",
+                    "required": [
+                      "kind",
+                      "reportFile",
+                      "listPointer",
+                      "trackedFiles"
+                    ],
+                    "properties": {
+                      "kind": {
+                        "type": "string",
+                        "const": "reported_changes_match_observed"
+                      },
+                      "reportFile": {
+                        "type": "string",
+                        "pattern": "^/"
+                      },
+                      "listPointer": {
+                        "type": "string",
+                        "pattern": "^/"
+                      },
+                      "trackedFiles": {
+                        "type": "array",
+                        "items": {
+                          "type": "string",
+                          "pattern": "^/"
+                        },
+                        "minItems": 1,
+                        "maxItems": 32
+                      }
+                    },
+                    "additionalProperties": false
+                  }
+                ]
+              },
+              "minItems": 1,
+              "maxItems": 32
+            },
+            "timeoutMs": {
+              "type": "integer",
+              "minimum": 100,
+              "maximum": 120000
+            }
+          },
+          "additionalProperties": false
+        },
+        "maxItems": 32,
+        "description": "Host-controlled exact executable plans; does not itself authorize execution. Native allow-once approval is also required."
+      },
+      "allowedHosts": {
+        "type": "array",
+        "items": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_.-]+$",
+          "maxLength": 255
+        },
+        "minItems": 0,
+        "maxItems": 64,
+        "uniqueItems": true,
+        "description": "Optional SSH host aliases for remote read diagnostics; empty disables remote access."
+      }
+    },
+    "additionalProperties": false
+  },
+  "activation": {
+    "onStartup": true,
+    "onAgentHarnesses": [
+      "openclaw"
+    ],
+    "onCapabilities": [
+      "hook"
+    ]
+  },
+  "contracts": {
+    "tools": [
+      "safeautonomy_read",
+      "safeautonomy_web_search",
+      "safeautonomy_files",
+      "safeautonomy_failure_resolution",
+      "safeautonomy_session_status",
+      "safeautonomy_learning_candidate_record",
+      "safeautonomy_remark_record",
+      "safeautonomy_normative_claim",
+      "safeautonomy_context",
+      "safeautonomy_listener_owner",
+      "safeautonomy_proc_info",
+      "safeautonomy_execute",
+      "safeautonomy_http_probe"
+    ]
+  },
+  "toolMetadata": {
+    "safeautonomy_read": {
+      "optional": true
+    },
+    "safeautonomy_web_search": {
+      "optional": true
+    },
+    "safeautonomy_files": {
+      "optional": true
+    },
+    "safeautonomy_failure_resolution": {
+      "optional": true
+    },
+    "safeautonomy_session_status": {
+      "optional": true
+    },
+    "safeautonomy_learning_candidate_record": {
+      "optional": true
+    },
+    "safeautonomy_remark_record": {
+      "optional": true
+    },
+    "safeautonomy_normative_claim": {
+      "optional": true
+    },
+    "safeautonomy_context": {
+      "optional": true
+    },
+    "safeautonomy_listener_owner": {
+      "optional": true
+    },
+    "safeautonomy_proc_info": {
+      "optional": true
+    },
+    "safeautonomy_execute": {
+      "optional": true
+    },
+    "safeautonomy_http_probe": {
+      "optional": true
+    }
+  }
+}

@@ -1,0 +1,18 @@
+#!/bin/sh
+set -eu
+
+SCRIPT_DIR=$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)
+ROOT=$(CDPATH= cd -- "$SCRIPT_DIR/.." && pwd)
+export PYTHONPATH="$ROOT/src${PYTHONPATH:+:$PYTHONPATH}"
+
+PYTHON=${SAFEAUTONOMY_PYTHON:-}
+if [ -z "$PYTHON" ] && command -v python3 >/dev/null 2>&1; then
+  PYTHON=$(command -v python3)
+fi
+
+if [ -z "$PYTHON" ] || [ ! -x "$PYTHON" ]; then
+  printf '%s\n' '{"status":"error","runtime_version":"3.0.0-dev","reason":"python_runtime_unavailable","failure_class":"runtime_environment","retry":false,"authority_effect":"none","changed":"nothing"}'
+  exit 127
+fi
+
+exec "$PYTHON" -m safeautonomy_runtime "$@"

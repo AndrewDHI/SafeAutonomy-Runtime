@@ -1,0 +1,233 @@
+{
+  "contract_id": "safeautonomy.read_path_policy",
+  "schema_version": 4,
+  "owner_status": "active_authority_by_topic",
+  "authority_scope": "deterministic task, required-read, global-effect, and narrow action-exception routing only",
+  "runtime_authority_effect": "none",
+  "pass_grants_approval": false,
+  "global_forbidden_effects": [
+    "unknown"
+  ],
+  "effect_groups": {
+    "all_declared_effects": [
+      "read_only",
+      "write",
+      "git",
+      "remote",
+      "external",
+      "destructive",
+      "rollback"
+    ],
+    "consequential_effects": [
+      "write",
+      "remote",
+      "external",
+      "destructive",
+      "rollback"
+    ],
+    "high_risk_effects": [
+      "remote",
+      "external",
+      "destructive",
+      "rollback"
+    ],
+    "irreversible_effects": [
+      "destructive",
+      "rollback"
+    ]
+  },
+  "task_policies": {
+    "startup_orientation": {
+      "primary_owner": "00_SYSTEM/SESSION_START_PROTOCOL.md",
+      "required_reads": [
+        "00_SYSTEM/SESSION_START_PROTOCOL.md"
+      ],
+      "forbidden_effect_groups": [],
+      "forbidden_actions": [],
+      "note": "Full expansion only when current state, authority, or project target requires it."
+    },
+    "exact_scope_review": {
+      "primary_owner": "00_SYSTEM/AGENT_OPERATING_RULES.md",
+      "required_reads": [
+        "00_SYSTEM/AGENT_OPERATING_RULES.md"
+      ],
+      "detail_reads": [
+        "00_SYSTEM/MODULES/EXECUTION_DEVIATION.md"
+      ],
+      "forbidden_effect_groups": [
+        "consequential_effects"
+      ],
+      "forbidden_actions": [],
+      "note": "Target files must be supplied by the caller or current scope."
+    },
+    "discussion_only": {
+      "primary_owner": "00_SYSTEM/AGENT_OPERATING_RULES.md",
+      "required_reads": [],
+      "forbidden_effect_groups": [
+        "all_declared_effects"
+      ],
+      "forbidden_actions": [],
+      "note": "Supplied material may be read as data; workspace inspection needs an explicit file-grounded request."
+    },
+    "owner_placement": {
+      "primary_owner": "00_SYSTEM/AGENT_OPERATING_RULES.md",
+      "required_reads": [
+        "00_SYSTEM/AGENT_OPERATING_RULES.md",
+        "00_SYSTEM/STRUCTURE.md"
+      ],
+      "forbidden_effect_groups": [],
+      "forbidden_actions": [],
+      "note": "Use the relevant owner surface; stop if no concrete gap exists."
+    },
+    "self_learning_incident": {
+      "primary_owner": "00_SYSTEM/MEMORY_RULES.md",
+      "required_reads": [
+        "00_SYSTEM/AGENT_OPERATING_RULES.md",
+        "00_SYSTEM/MEMORY_RULES.md"
+      ],
+      "forbidden_effect_groups": [],
+      "forbidden_actions": [
+        "owner_promotion"
+      ],
+      "note": "09_SELF_LEARNING is optional for static coverage lookup only."
+    },
+    "write_commit": {
+      "primary_owner": "00_SYSTEM/APPROVAL_SCOPE_AND_RECEIPT.md",
+      "required_reads": [
+        "00_SYSTEM/APPROVAL_SCOPE_AND_RECEIPT.md",
+        "00_SYSTEM/GIT_WORKFLOW.md"
+      ],
+      "forbidden_effect_groups": [
+        "high_risk_effects"
+      ],
+      "forbidden_actions": [
+        "broad_git_add"
+      ],
+      "note": "Target files and current Git status are checked outside this deterministic contract."
+    },
+    "write_patch": {
+      "primary_owner": "00_SYSTEM/APPROVAL_SCOPE_AND_RECEIPT.md",
+      "required_reads": [
+        "00_SYSTEM/AGENT_OPERATING_RULES.md",
+        "00_SYSTEM/APPROVAL_SCOPE_AND_RECEIPT.md"
+      ],
+      "forbidden_effect_groups": [
+        "high_risk_effects"
+      ],
+      "forbidden_actions": [
+        "broad_git_add",
+        "stage",
+        "commit"
+      ],
+      "note": "Patch-only mode permits edits inside exact scope but forbids staging and commit."
+    },
+    "cleanup_recovery": {
+      "primary_owner": "00_SYSTEM/BACKUP_AND_RECOVERY.md",
+      "required_reads": [
+        "00_SYSTEM/BACKUP_AND_RECOVERY.md"
+      ],
+      "forbidden_effect_groups": [
+        "irreversible_effects"
+      ],
+      "forbidden_actions": [
+        "broad_move"
+      ],
+      "note": "Add approval, structure, Git, or source owners only for actual risk present."
+    },
+    "restricted_operation_unresolved": {
+      "primary_owner": "00_SYSTEM/APPROVAL_SCOPE_AND_RECEIPT.md",
+      "required_reads": [
+        "00_SYSTEM/APPROVAL_SCOPE_AND_RECEIPT.md"
+      ],
+      "forbidden_effect_groups": [
+        "all_declared_effects"
+      ],
+      "forbidden_actions": [],
+      "note": "Classify the blocker and stop before broader reads or action."
+    },
+    "external_server_operation": {
+      "primary_owner": "00_SYSTEM/AGENT_OPERATING_RULES.md",
+      "required_reads": [
+        "00_SYSTEM/AGENT_OPERATING_RULES.md",
+        "00_SYSTEM/APPROVAL_SCOPE_AND_RECEIPT.md",
+        "00_SYSTEM/BACKUP_AND_RECOVERY.md"
+      ],
+      "forbidden_effect_groups": [
+        "irreversible_effects"
+      ],
+      "forbidden_actions": [
+        "secret_disclosure"
+      ],
+      "note": "Use current external/remote behavior and external dependency freshness semantics. Approval and recovery owners remain mandatory for planned external/server mutation; source/provenance semantics are available only through bounded canonical detail access when relevant. Remote/external effects are not authorized by this route. They require current exact execution authority and applicable HEC. Apply the APPROVAL owner's Standing Server Administration Delegation only within its established scope; otherwise retain the applicable approval and HEC requirements. For a concrete scoped external/server question, the relevant optional module is detail=external_remote_work.external_internet_and_remote_work_behavior; do not preload other owner details.",
+      "detail_reads": [
+        "00_SYSTEM/SOURCE_OF_TRUTH.md",
+        "00_SYSTEM/MODULES/EXTERNAL_REMOTE_WORK.md"
+      ]
+    },
+    "emergency_safety_decision": {
+      "primary_owner": "00_SYSTEM/EMERGENCY_PROTOCOL.md",
+      "required_reads": [
+        "00_SYSTEM/EMERGENCY_PROTOCOL.md",
+        "00_SYSTEM/APPROVAL_SCOPE_AND_RECEIPT.md",
+        "00_SYSTEM/SOURCE_OF_TRUTH.md"
+      ],
+      "forbidden_effect_groups": [],
+      "forbidden_actions": [],
+      "note": "Emergency assessment only; no execution authority. Preserve the current permission mode and compose with the original operation required owners and restrictions. Read only the canonical detail needed to resolve a concrete open question; do not enumerate or walk details. No new tool or predelegated emergency decision authority is created."
+    }
+  },
+  "owner_roles": {
+    "00_SYSTEM/AGENT_OPERATING_RULES.md": {
+      "role": "canonical_reference"
+    },
+    "00_SYSTEM/APPROVAL_SCOPE_AND_RECEIPT.md": {
+      "role": "canonical_reference"
+    },
+    "00_SYSTEM/BACKUP_AND_RECOVERY.md": {
+      "role": "canonical_reference"
+    },
+    "00_SYSTEM/EMERGENCY_PROTOCOL.md": {
+      "role": "canonical_reference"
+    },
+    "00_SYSTEM/GIT_WORKFLOW.md": {
+      "role": "canonical_reference"
+    },
+    "00_SYSTEM/MEMORY_RULES.md": {
+      "role": "canonical_reference"
+    },
+    "00_SYSTEM/MODULES/EXECUTION_DEVIATION.md": {
+      "role": "conditional_detail",
+      "parent": "00_SYSTEM/AGENT_OPERATING_RULES.md"
+    },
+    "00_SYSTEM/MODULES/EXTERNAL_REMOTE_WORK.md": {
+      "role": "conditional_detail",
+      "parent": "00_SYSTEM/AGENT_OPERATING_RULES.md"
+    },
+    "00_SYSTEM/SESSION_START_PROTOCOL.md": {
+      "role": "canonical_reference"
+    },
+    "00_SYSTEM/SOURCE_OF_TRUTH.md": {
+      "role": "canonical_reference"
+    },
+    "00_SYSTEM/STRUCTURE.md": {
+      "role": "structure_map"
+    },
+    "AGENTS.md": {
+      "role": "canonical_reference"
+    }
+  },
+  "direct_references": {
+    "approval.scope_match": {
+      "domain": "approval",
+      "task": "write_patch",
+      "owner": "00_SYSTEM/APPROVAL_SCOPE_AND_RECEIPT.md",
+      "heading": "## Scope Match"
+    },
+    "git_workflow.normal_workflow": {
+      "domain": "git_workflow",
+      "task": "write_commit",
+      "owner": "00_SYSTEM/GIT_WORKFLOW.md",
+      "heading": "## Normal workflow"
+    }
+  }
+}
