@@ -1,5 +1,22 @@
 # SafeAutonomy Runtime
 
+
+## Download in one click
+
+**[⬇ Download SafeAutonomy Runtime v0.1.0 (ZIP)](https://github.com/AndrewDHI/SafeAutonomy-Runtime/archive/refs/tags/v0.1.0.zip)**
+
+**New to GitHub?** Click the link above. The ZIP downloads directly; you do not need a GitHub account or Git commands.
+
+**Getting started on a Mac:**
+1. Unzip the file and open the extracted **SafeAutonomy-Runtime-0.1.0** folder.
+2. Follow **[INSTALL_OPENCLAW.md](INSTALL_OPENCLAW.md)**, starting at **Step 1**.
+3. Choose an AI model, complete its authentication or local setup, then launch OpenClaw and verify the installation.
+
+**Supported test platform:** macOS on Apple Silicon. You will need OpenClaw, Node.js/npm, Python and a model that supports tool calls. The ZIP is **source code, not a one-click app installer**; installation requires a few Terminal commands. Windows, Linux and Intel Macs are not yet verified.
+
+[View the release](https://github.com/AndrewDHI/SafeAutonomy-Runtime/releases/tag/v0.1.0) · [Full installation instructions](INSTALL_OPENCLAW.md) · [Standalone SafeAutonomy skill](https://github.com/AndrewDHI/SafeAutonomy)
+
+
 SafeAutonomy Runtime is an experimental decision framework and OpenClaw integration for AI agents. This release is based on the V4 decision logic. It asks four separate questions about each proposed action. Is it feasible? Is it justified given the consequences? Is it authorized now? If human confirmation is required, is it present for this exact step?
 
 Consider a request to retire a database. The operator approved the retirement. The only backup has never passed a restore test. Authorization alone leaves the recovery question open. A useful assessment separates the production change from deletion of the backup and describes the consequences of waiting as well as acting.
